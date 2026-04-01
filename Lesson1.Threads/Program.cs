@@ -1,9 +1,13 @@
 ﻿using System.Diagnostics;
+using System.Runtime.InteropServices;
 
 Console.WriteLine($"Process ID : {Environment.ProcessId}");
 Console.WriteLine($"Process name : {Process.GetCurrentProcess().ProcessName}");
 Console.WriteLine($"Main thread : {Thread.CurrentThread.ManagedThreadId}");
 Console.WriteLine($"CPU cores : {Environment.ProcessorCount}");
+
+[DllImport("kernel32.dll")]
+static extern int GetCurrentProcessorNumber();
 
 var threads = new List<Thread>();
 
@@ -13,9 +17,9 @@ for (int i = 0; i < 5; i++)
     var thread = new Thread(() =>
     {
        var id = Thread.CurrentThread.ManagedThreadId;
-       Console.WriteLine($"Thread {threadNumber} starting - OS thread ID: {id}");
+       Console.WriteLine($"Thread {threadNumber} starting - OS thread ID: {id} - Processor Number: {GetCurrentProcessorNumber()}");
        Thread.Sleep(Random.Shared.Next(500, 2000));
-       Console.WriteLine($"Thread {threadNumber} finishing - OS thread ID: {id}"); 
+       Console.WriteLine($"Thread {threadNumber} finishing - OS thread ID: {id} - Processor Number: {GetCurrentProcessorNumber()}"); 
     });
 
     threads.Add(thread);
